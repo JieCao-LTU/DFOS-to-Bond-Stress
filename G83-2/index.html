@@ -937,7 +937,7 @@ data.frames.map((f,i)=>({...f,i})).filter(f=>f.paper!=null).sort((a,b)=>a.paper-
 $('paper').onchange=()=>{
   stop();$('phase').value=-1;
   if($('paper').value===''){navigate(0,false);return;}
-  step=3;setStride();$('scope').value='single';selectIndex(+$('paper').value);
+  step=3;setStride();selectIndex(+$('paper').value);
 };
 $('share').onclick=async()=>{
   const params=new URLSearchParams({step:step+1,n:currentIndex()+1,scope:$('scope').value,x:pos,compare:+$('compare').checked,...settings});
@@ -956,6 +956,6 @@ for(const [k,v] of Object.entries(base)){
 }
 if(query.has('x')&&Number.isFinite(+query.get('x')))pos=+query.get('x');
 $('compare').checked=query.get('compare')!=='0';
-$('scope').value=query.get('scope')==='stage'?'stage':'single';
+$('scope').value=query.get('scope')==='single'?'single':'stage';
 logo();setStride();selectIndex(Number.isInteger(+query.get('n'))&&+query.get('n')>0?+query.get('n')-1:currentIndex());</script>
 </body></html>
