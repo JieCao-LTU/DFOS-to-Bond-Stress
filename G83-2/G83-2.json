@@ -1,6 +1,6 @@
 {
   "specimen": "G83-2",
-  "manuscript_section": "Fig. 4b and Supplementary Section S6",
+  "manuscript_section": "Bond stress profiles and supplementary methods",
   "default_language": "en",
   "alignment": {
     "subtract_from_load_clock_s": 3632.097661,
@@ -87,5 +87,5 @@
     "positions": 32852,
     "max_abs_error_MPa": 6.661338147750939e-12
   },
-  "viewer_note": "At least 21 retained samples per side are needed to enable the entire range of derivative windows. Interpolation can span missing regions. Only the 91 marked groups reproduce Fig. 4b."
+  "viewer_note": "At least 21 retained samples per side are needed to enable the entire range of derivative windows. Interpolation can span missing regions. The 91 marked groups correspond to the profiles reported in the paper."
 }
