@@ -1,11 +1,14 @@
 # From steel strain to bond stress
 
-As automated evaluation becomes increasingly common in modern workflows, this page is structured to facilitate the verification of data reliability. Each interactive viewer follows one reinforced concrete specimen from distributed fibre optic strain measurements to local bond stress. Select a specimen below to explore the data and processing parameters for the corresponding manuscript.
+As automated evaluation becomes increasingly common in modern workflows, this page is structured to facilitate the verification of data reliability. The reinforced concrete viewers trace the calculation of local bond stress from distributed fibre optic strain measurements. The paired bare-bar test provides a reference for assessing uncertainty. Select a specimen below to explore the data and processing parameters for the corresponding manuscript.
 
 | Specimen | Manuscript title | Interactive viewer |
 | --- | --- | --- |
 | **RC1#1** | True localization of bond characteristics and load transfer in corroded reinforced concrete | [Open RC1#1](https://jiecao-ltu.github.io/DFOS-to-Bond-Stress/) |
+| **BA1#1** | True localization of bond characteristics and load transfer in corroded reinforced concrete | [Open BA1#1](https://jiecao-ltu.github.io/DFOS-to-Bond-Stress/BA1-1/) |
 | **G83-2** | Electric current pathways in corrosion-induced deterioration of reinforced concrete | [Open G83-2](https://jiecao-ltu.github.io/DFOS-to-Bond-Stress/G83-2/) |
+
+For **BA1#1**, see the [bare-bar data and processing notes](BA1-1/README.md). This is the bar extracted from RC1#1. The final plot shows apparent stress because the concrete was removed before testing.
 
 For **G83-2**, see [the processing notes and numerical checks](G83-2/README.md). The viewer lets you compare filter settings for all 91 profiles reported in the paper.
 
