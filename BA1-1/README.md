@@ -17,16 +17,13 @@ The fibre record contains 13,793 frames at 3,343 positions from 0 to 441.603 s. 
 | End of test | 701 | 17 |
 | Total | 13,793 | 343 |
 
-## Reading the four steps
+## Reading the three steps
 
 1. Inspect individual fibre strain profiles. Click the load history or enter a frame number. Download the selected raw frame as CSV.
 2. Follow the time alignment, grouping and removal of outliers. The load clock correction is 3623.399 s. Every fifth frame enters processing. The target group sizes are eight sampled frames and four adjacent positions.
-3. Compare the two faces of the bar. The viewer reverses the return fibre and averages the aligned profiles.
-4. Inspect the strain gradient and its sensitivity to the filters. For comparison with RC1#1 the viewer multiplies the gradient in µε/m by 0.001 using a nominal diameter of 20 mm and a steel modulus of 200 GPa. The result is **apparent stress** in MPa. No concrete surrounds the bar in this test, so this quantity cannot be interpreted as physical steel–concrete bond stress.
+3. Align the two sides of the bar by reversing DFOSb. The arithmetic mean of the paired readings gives the final axial strain profile for BA1#1.
 
-The settings are demonstration values. The profile CSV in steps 2–4 includes the aligned strains, gradient, apparent stress and active settings.
-
-The browser calculations were checked against Python for all 343 groups under three filter and derivative settings. The largest absolute difference in apparent stress was below 5 × 10⁻¹⁰ MPa.
+In steps 2 and 3, the profile CSV contains the specimen, stage, time, load, position, both aligned strain readings and their mean in µε. The browser results were checked against Python for all 343 groups.
 
 ## Files
 
