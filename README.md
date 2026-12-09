@@ -7,7 +7,7 @@ Each interactive viewer follows one reinforced concrete specimen from distribute
 | **RC1#1** | True localization of bond characteristics and load transfer in corroded reinforced concrete | [Open RC1#1](https://jiecao-ltu.github.io/DFOS-to-Bond-Stress/) |
 | **G83-2** | Electric current pathways in corrosion-induced deterioration of reinforced concrete | [Open G83-2](https://jiecao-ltu.github.io/DFOS-to-Bond-Stress/G83-2/) |
 
-For **G83-2**, see [the processing notes and numerical checks](G83-2/README.md) for Fig. 4b and Supplementary Section S6. The viewer lets you compare the paper settings with alternative filters for all 91 figure profiles.
+For **G83-2**, see [the processing notes and numerical checks](G83-2/README.md). The viewer lets you compare filter settings for all 91 profiles reported in the paper.
 
 ## RC1#1 viewer guide
 
