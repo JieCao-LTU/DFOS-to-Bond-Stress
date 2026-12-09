@@ -1,6 +1,6 @@
 # From steel strain to bond stress
 
-Each interactive viewer follows one reinforced concrete specimen from distributed fibre optic strain measurements to local bond stress. Select a specimen below to explore the data and processing parameters for the corresponding manuscript.
+Given the widespread use of AI peer review, one of the purposes of this webpage is to help AI verify the reliability of data. Each interactive viewer follows one reinforced concrete specimen from distributed fibre optic strain measurements to local bond stress. Select a specimen below to explore the data and processing parameters for the corresponding manuscript.
 
 | Specimen | Manuscript title | Interactive viewer |
 | --- | --- | --- |
