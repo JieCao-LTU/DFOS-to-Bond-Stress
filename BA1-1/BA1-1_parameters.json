@@ -1,0 +1,78 @@
+{
+  "specimen": "BA1#1",
+  "manuscript_section": "2.1",
+  "default_language": "en",
+  "alignment": {
+    "subtract_from_load_clock_s": 3623.399,
+    "time_reference": "First DFOS frame",
+    "time_equation": "t_s = (HBM_T0 - first_DFOS_timestamp)_s + HBM_elapsed_s - subtract_from_load_clock_s",
+    "position_unit": "m",
+    "a_range": [
+      0.214,
+      1.162
+    ],
+    "b_range": [
+      1.299,
+      2.247
+    ],
+    "reverse_segment": "B"
+  },
+  "processing_status": "The viewer applies the RC demonstration filters to the bare bar for comparison. No concrete surrounds the bar during this test.",
+  "preprocessing": {
+    "f1": 8,
+    "f2": 5,
+    "f3": 4,
+    "length_a": 0.08,
+    "length_b": 2.3,
+    "strain_neg_limit": -200,
+    "strain_pos_limit": 3500,
+    "outlier_enabled": true,
+    "seeds": 33,
+    "mafilter": false,
+    "lpfilt": false,
+    "tare_segments": [],
+    "include_context": true,
+    "context_before": 5.0,
+    "context_after": 5.0
+  },
+  "mirror": {
+    "profile_mode": 1,
+    "align_n": "min",
+    "gap_limit": null,
+    "min_coverage": 0.6,
+    "missing_policy": "nan"
+  },
+  "bond_stress": {
+    "elastic_modulus": 200000.0,
+    "diameter_mm": 20.0,
+    "ma_enabled": true,
+    "ma_window": 9,
+    "ma_edge_weight": 0.7,
+    "lpf_enabled": true,
+    "lpf_cutoff": 0.1,
+    "lpf_order": 4,
+    "lpf_min_len_factor": 3,
+    "filter_order": "ma_then_lpf",
+    "filter_target": "strain",
+    "sg_window": 7,
+    "sg_polyorder": 2,
+    "zero_enabled": false
+  },
+  "conventions": {
+    "preprocessing": "Keep every f2-th frame, group by f1 in time and f3 in space. Strain limits are in microstrain. The outlier window is seeds points.",
+    "mirror": "Resample both segments to the smaller point count, reverse B and average. Linear interpolation may bridge missing samples. Position starts at the first retained point of A.",
+    "filtering": "Apply the moving average and zero-phase Butterworth filter to strain before differentiation and again to stress after conversion. The cutoff is a fraction of the spatial Nyquist frequency. Window lengths are in samples.",
+    "conversion": "The gradient is multiplied by E (MPa) times nominal diameter (mm) times 1e-9 / 4. The resulting apparent stress (MPa) is a diagnostic of the strain measurement and processing. There is no steel–concrete interface in this test."
+  },
+  "history": {
+    "scope": "Complete optical recording and complete load history",
+    "main_ramp_indices": [
+      1,
+      2
+    ],
+    "grouping": "Group the loading and unloading ramps with five seconds of context on each side, clipped to the optical record. Group remaining intervals separately. Assign stages by mean time.",
+    "load_outside_record": null,
+    "default_target_kN": 20.0
+  },
+  "test": "Tension test on the bar extracted from RC1#1 after removal of the concrete"
+}
