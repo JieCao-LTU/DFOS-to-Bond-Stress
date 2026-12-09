@@ -1,10 +1,21 @@
 # From steel strain to bond stress
 
+Each interactive viewer follows one reinforced concrete specimen from distributed fibre optic strain measurements to local bond stress. Select a specimen below to explore the data and processing parameters for the corresponding manuscript.
+
+| Specimen | Manuscript title | Interactive viewer |
+| --- | --- | --- |
+| **RC1#1** | True localization of bond characteristics and load transfer in corroded reinforced concrete | [Open RC1#1](https://jiecao-ltu.github.io/DFOS-to-Bond-Stress/) |
+| **G83-2** | Electric current pathways in corrosion-induced deterioration of reinforced concrete | [Open G83-2](https://jiecao-ltu.github.io/DFOS-to-Bond-Stress/G83-2/) |
+
+For **G83-2**, see [the processing notes and numerical checks](G83-2/README.md) for Fig. 4b and Supplementary Section S6. The viewer lets you compare the paper settings with alternative filters for all 91 figure profiles.
+
+## RC1#1 viewer guide
+
 Interactive supplement to Section 2.1, *Experimental programme*.
 
 Extract the complete folder and open [index.html](index.html) in a current browser. Keep the **measurements** folder beside the HTML file. The viewer reads small blocks of RC1#1 data as needed and runs offline. The same directory can be served as a static website.
 
-## Explore the full test
+### Explore the full test
 
 The load curve stays visible in all four steps. Click anywhere on it to move to the nearest available observation. **Full loading history** spans all three cycles, including the holds and final unloading. The stage menu limits playback and load searches to one branch.
 
@@ -19,7 +30,7 @@ For example, reloading towards 80 kN spans 84.723–178.623 s and contains 2,932
 3. **Mirror-averaged strain** crops DFOSa and DFOSb, interpolates them to a common point count, reverses DFOSb and averages the two sides. Linear interpolation can bridge gaps between retained measurements.
 4. **Strain gradient and bond stress** displays linked profiles at the same bar position. Adjust the smoothing and derivative settings to compare against the demonstration defaults. The profile CSV in steps 2–4 includes the paired strains, intermediate results, stress and active settings.
 
-## Time coverage and grouping
+### Time coverage and grouping
 
 The raw stage plot includes every frame before sampling or filtering. It groups readings into 1,200 position bins by 420 strain bins. Colour indicates the mean recording time of readings in each occupied bin. The enlargement uses the 0.1st and 99.9th percentiles with a margin. The dark line, cursor values and download correspond to the individual frame. Use the timeline or frame number to inspect a different frame.
 
@@ -33,7 +44,7 @@ Grey bands mark times covered by only one instrument. Before the first load read
 
 Every fifth optical frame enters processing. The six main ramps retain five seconds of context on each side, consistent with the earlier example. The intervals between these windows and at the recording ends are grouped separately. All 4,161 sampled frames are used once across 515 groups. Eight groups include times before load recording began and have blank mean loads. Stage labels use group mean time. Brief fluctuations within the nominal holds near 30 and 80 kN remain visible in the measurements.
 
-## Calculation and verification
+### Calculation and verification
 
 For strain in microstrain and distance in metres, Eq. (3) gives the stress in MPa before final filtering by multiplying the spatial strain gradient by 0.001. This factor uses a steel modulus of 200 GPa and a nominal bar diameter of 20 mm. Positive stress corresponds to increasing strain along the bar axis. Each step includes expandable calculation details.
 
