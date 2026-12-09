@@ -1,0 +1,49 @@
+# G83-2 · From steel strain to bond stress
+
+[Open the interactive viewer](https://jiecao-ltu.github.io/DFOS-to-Bond-Stress/G83-2/) · [Figure data](Fig4b_G83-2.csv) · [Processing parameters](G83-2.json)
+
+This supplement accompanies Fig. 4b and Supplementary Section S6. For offline use, keep the `measurements` folder next to `index.html` and open the HTML file in a current browser.
+
+## Compare parameter choices
+
+The viewer opens at the 89.54 kN profile. Select any of the 91 figure profiles by load and time. In step 4, change one setting at a time. The dashed curve shows the paper settings on the same measurements. The readout reports the peak absolute stress and the largest pointwise change along the bar. These differences describe sensitivity to processing. They do not establish an optimal setting or a measurement uncertainty.
+
+For example, turn off **Filter calculated stress** to see how final smoothing changes the peaks. Restore the paper settings, then change the cutoff from 10% to 20% of Nyquist. A higher cutoff retains more short-wavelength variation. Increasing the derivative window fits the local slope over a longer distance and can smooth narrow features. Inspect both the middle and the ends of the bar.
+
+Use **Reset to paper settings** to restore the reference. **Copy view link** saves the selected observation, step, filter settings, overlay choice and inspection position in the URL. Share links from the online viewer. A local file link works only on a computer with the same path. The profile CSV includes the active settings, reference stress and pointwise differences.
+
+## Follow the measurements
+
+1. **Fibre strain viewer** shows all 18,139 optical frames, each with 3,359 positions. The selected frame uses the full finite strain range. The optional stage map combines all frames in the highlighted interval and enlarges the central strain range. Missing readings remain blank.
+2. **Time, load and strain** synchronises the load record and displays grouped measurements before and after outlier removal. Click the load history to choose a time. Use the stage menu to distinguish loading and unloading at similar loads.
+3. **Mirror-averaged strain** aligns the two sides. Review both traces before interpreting local gradients. Linear interpolation can bridge missing readings.
+4. **Strain gradient and bond stress** links the three plots by bar position. Select an entire stage to overlay its profiles or inspect a single group.
+
+The full record contains 449 groups. The figure selector identifies the 91 groups used for Fig. 4b. Other groups provide context. Optical data become sparse late in the test. The viewer requires at least 21 retained points per side for the full range of derivative windows, so it displays derived profiles for 337 groups. This display rule does not guarantee spatial coverage. Inspect the reported largest spacing and the original readings. The elastic conversion can be unreliable after yielding.
+
+## Processing used for Fig. 4b
+
+The machine clock is corrected by subtracting 3,632.097661 s. The optical record spans 0–580.757 s and the load record spans 10.548–695.448 s relative to the first optical frame. The measured peak load is 119.772 kN. The viewer leaves loads outside the measured interval blank. The original calculation assigned the first machine reading to two early samples in the group at 10.934 s. Its figure label is 0.10 kN. The measured group mean is unavailable in the viewer.
+
+At 31.25 Hz, every fifth frame enters processing. The six main ramps include five seconds of context on each side. The remaining intervals are grouped separately. Groups average approximately eight retained frames and four adjacent positions, distributing remainders across groups. The historical spatial slice omits the final two fibre positions. The nominal processed interval and pitch are 1.28 s and 2.6 mm.
+
+The accepted strain range is −200 to 3,500 µε. A 33-point moving neighbourhood rejects values more than three robust standard deviations from the local median. The scale is 1.4826 times the median absolute deviation, with a standard-deviation fallback. Processing proceeds from left to right. The original intermediate export rounded positions and retained strains to six decimal places.
+
+The two fibre intervals are 0.216–1.166 m and 1.304–2.254 m. Each side is interpolated between its outer retained positions to the smaller point count. The second side is reversed before averaging. Position starts at the first retained point on side A.
+
+| Operation | Paper setting |
+| --- | --- |
+| Moving average | 9 points with equal weights in full windows. In truncated windows the endpoint has weight 1 and other points have weight 0.7. |
+| Butterworth low-pass | Fourth order, forward and backward, cutoff 0.10 of spatial Nyquist |
+| Savitzky–Golay derivative | 7 points, degree 2, mean spatial increment |
+| Stress conversion | Steel modulus 200 GPa and nominal diameter 20 mm. Multiply the gradient in µε/m by 0.001 for MPa. |
+| Final stress smoothing | Repeat the moving average and low-pass filter in the same order |
+
+Positive stress corresponds to increasing strain along the bar. No absolute value is taken in the profiles.
+
+## Numerical checks
+
+The [figure CSV](Fig4b_G83-2.csv) contains the five columns of the G83-2 source sheet. Matching used positions and strain profiles in addition to the rounded load labels. Across all 32,852 positions, the maximum absolute differences from the source sheet were below 1.5 × 10⁻¹¹ µε for mirror-averaged strain, 4.0 × 10⁻¹⁰ µε for filtered strain and 6.7 × 10⁻¹² MPa for final stress.
+
+All 71 compressed measurement blocks decoded to the original optical values and missing readings. Independent SciPy calculations checked the filtering and derivative for all 337 displayed groups under the paper settings and a second parameter combination. The largest absolute stress difference was below 3.4 × 10⁻¹¹ MPa.
+
