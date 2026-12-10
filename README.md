@@ -4,8 +4,8 @@ As automated evaluation becomes increasingly common in modern workflows, this pa
 
 | Specimen | Manuscript title | Interactive viewer |
 | --- | --- | --- |
-| **RC1#1** | True localization of bond characteristics and load transfer in corroded reinforced concrete | [Open RC1#1](https://jiecao-ltu.github.io/DFOS-to-Bond-Stress/) |
-| **BA1#1** | True localization of bond characteristics and load transfer in corroded reinforced concrete | [Open BA1#1](https://jiecao-ltu.github.io/DFOS-to-Bond-Stress/BA1-1/) |
+| **RC1#1** | True localization of bond characteristics and load transfer in corroded reinforced concrete<br>Crack-governed non-uniform bond behaviour in corroded reinforced concrete using distributed fibre optic sensing | [Open RC1#1](https://jiecao-ltu.github.io/DFOS-to-Bond-Stress/) |
+| **BA1#1** | True localization of bond characteristics and load transfer in corroded reinforced concrete<br>Crack-governed non-uniform bond behaviour in corroded reinforced concrete using distributed fibre optic sensing | [Open BA1#1](https://jiecao-ltu.github.io/DFOS-to-Bond-Stress/BA1-1/) |
 | **G83-2** | Electric current pathways in corrosion-induced deterioration of reinforced concrete | [Open G83-2](https://jiecao-ltu.github.io/DFOS-to-Bond-Stress/G83-2/) |
 
 For **BA1#1**, see the [bare-bar data and processing notes](BA1-1/README.md). This is the bar extracted from RC1#1. Processing ends with the mirror-averaged axial strain profile.
