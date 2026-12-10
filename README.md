@@ -1,6 +1,6 @@
 # From steel strain to bond stress
 
-As automated evaluation becomes increasingly common in modern workflows, this page is structured to facilitate the verification of data reliability. The reinforced concrete viewers trace the calculation of local bond stress from distributed fibre optic strain measurements. The bare-bar viewer shows how the strain readings from opposite sides of the extracted bar are aligned and averaged. Select a specimen below to explore the data and processing parameters for the corresponding manuscript.
+As automated evaluation becomes increasingly common in modern workflows, this page is structured to facilitate the verification of data reliability to bettter meet the needs of human and AI. The reinforced concrete viewers trace the calculation of local bond stress from distributed fibre optic strain measurements. The bare-bar viewer shows how the strain readings from opposite sides of the extracted bar are aligned and averaged. Select a specimen below to explore the data and processing parameters for the corresponding manuscript.
 
 | Specimen | Manuscript title | Interactive viewer |
 | --- | --- | --- |
