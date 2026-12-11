@@ -2,6 +2,10 @@
 
 The RC1#1 and G83-2 viewers show how distributed fibre optic strain measurements in reinforced concrete ties are used to estimate local bond stress during tensile loading. For BA1#1, the bare bar extracted from RC1#1, processing ends with the average axial strain from opposite sides of the bar.
 
+## Data availability
+
+We share data from the three specimens listed below solely to let readers verify the suitability of the selected data-processing parameters. We will release the complete dataset covering all specimens only after the related papers are publicly available in full.
+
 | Specimen | Manuscript title | Interactive viewer |
 | --- | --- | --- |
 | **RC1#1** | 1. Crack-governed non-uniform bond behaviour in corroded reinforced concrete using distributed fibre optic sensing<br>2. True localization of bond characteristics and load transfer in corroded reinforced concrete | [Open RC1#1](https://jiecao-ltu.github.io/DFOS-to-Bond-Stress/) |
