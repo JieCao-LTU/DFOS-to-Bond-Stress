@@ -6,13 +6,11 @@ The RC1#1 and G83-2 viewers show how distributed fibre optic strain measurements
 
 We share data from the three specimens listed below solely to let readers verify the suitability of the selected data-processing parameters. We will release the complete dataset covering all specimens only after the related papers are publicly available in full.
 
-| Specimen | Manuscript title | Interactive viewer |
+| Specimen | Manuscript title | Viewer and guide |
 | --- | --- | --- |
-| **RC1#1** | 1. Crack-governed non-uniform bond behaviour in corroded reinforced concrete using distributed fibre optic sensing<br>2. True localization of bond characteristics and load transfer in corroded reinforced concrete | [Open RC1#1](https://jiecao-ltu.github.io/DFOS-to-Bond-Stress/) |
-| **BA1#1** | 1. Crack-governed non-uniform bond behaviour in corroded reinforced concrete using distributed fibre optic sensing<br>2. True localization of bond characteristics and load transfer in corroded reinforced concrete | [Open BA1#1](https://jiecao-ltu.github.io/DFOS-to-Bond-Stress/BA1-1/) |
-| **G83-2** | 3. Electric current pathways in corrosion-induced deterioration of reinforced concrete | [Open G83-2](https://jiecao-ltu.github.io/DFOS-to-Bond-Stress/G83-2/) |
-
-The [BA1#1 notes](BA1-1/README.md) describe the bare-bar measurements. The [G83-2 notes](G83-2/README.md) document the numerical checks for all 91 profiles reported in the paper.
+| **RC1#1** | 1. Crack-governed non-uniform bond behaviour in corroded reinforced concrete using distributed fibre optic sensing<br>2. True localization of bond characteristics and load transfer in corroded reinforced concrete | [Open RC1#1](https://jiecao-ltu.github.io/DFOS-to-Bond-Stress/) · [Guide](#rc11-viewer-guide) |
+| **BA1#1** | 1. Crack-governed non-uniform bond behaviour in corroded reinforced concrete using distributed fibre optic sensing<br>2. True localization of bond characteristics and load transfer in corroded reinforced concrete | [Open BA1#1](https://jiecao-ltu.github.io/DFOS-to-Bond-Stress/BA1-1/) · [Guide](#ba11-viewer-guide) |
+| **G83-2** | 3. Electric current pathways in corrosion-induced deterioration of reinforced concrete | [Open G83-2](https://jiecao-ltu.github.io/DFOS-to-Bond-Stress/G83-2/) · [Guide](#g83-2-viewer-guide) |
 
 ## Method sources
 
@@ -53,8 +51,20 @@ For strain in microstrain and distance in metres, Eq. (3) gives the stress in MP
 
 The browser calculations were compared point by point with the Python analysis for 515 groups under three parameter combinations. The largest absolute difference in final bond stress was below 5 × 10⁻¹⁰ MPa. Comparison with the source curves for Figs. 4(c) and 5(a) is pending. The reference controls use demonstration settings.
 
-### Interpreting parameter sensitivity
+## BA1#1 viewer guide
 
-For a selected load and loading branch, vary one smoothing or differentiation setting at a time. Compare both the height and the position of each bond stress peak. A change in peak height affects a claim about its magnitude. A claim about where load transfer is concentrated depends on whether the same region stands out across settings.
+1. Select a frame on the load history to inspect the strain measured along the bare bar. To compare it with RC1#1, choose the same nominal load on the same loading or unloading branch. The two tests have independent clocks.
+2. In **Time, load and strain**, compare the grouped profiles before and after outlier removal and check the corresponding tensile load.
+3. In **Mirror-averaged strain**, compare the two aligned fibre traces with their mean. This mean is the final axial strain profile. Export the selected group as CSV to inspect the paired readings at each position. [BA1#1 processing notes](BA1-1/README.md)
+
+## G83-2 viewer guide
+
+The viewer opens at 89.54 kN. Select one of the 91 paper profiles by load and time. Steps 1–3 let you trace it back through the aligned strain profiles, synchronised load record and original optical measurements.
+
+In step 4, change one setting, such as **Filter calculated stress**, and compare the result with the dashed curve calculated using the paper settings. The readout shows the peak absolute stress and the largest pointwise difference along the bar. Use **Reset to paper settings** before testing another parameter, or **Copy view link** to share the current comparison. [G83-2 processing notes and numerical checks](G83-2/README.md)
+
+## Interpreting parameter sensitivity
+
+In the RC1#1 and G83-2 viewers, select a load and loading branch and vary one smoothing or differentiation setting at a time. Compare both the height and the position of each bond stress peak. A change in peak height affects a claim about its magnitude. A claim about where load transfer is concentrated depends on whether the same region stands out across settings.
 
 The distinction between finding a discrepancy and judging its effect on a conclusion also arises in discussions of research assessment. See [Wilcox’s report on error detection in clinical research](https://www.science.org/content/article/scienceadviser-clinical-research-ai-tops-scientists-spotting-mistakes) (*ScienceAdviser*, 10 November 2026) and [Porsdam Mann et al. on the role of expert judgement in AI-assisted peer review](https://doi.org/10.1016/j.patter.2026.101751) (*Patterns*, 2026, 101751).
