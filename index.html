@@ -200,6 +200,7 @@ input[type=number]{border:1px solid #b9c9cc;border-radius:5px;width:86px;padding
 <div class="paging"><button id="prev">← Back</button><button class="primary" id="next"></button></div>
 </div></article>
 </div>
+<template id="bond-note">
 <section class="interpretation" aria-labelledby="interpretation-title">
   <h2 id="interpretation-title">A note on scientific interpretation</h2>
   <p>While AI can assist in identifying potential errors <a href="#ref-1">[1]</a>, assessing their significance in relation to the scientific conclusions requires independent expert judgment <a href="#ref-2">[2]</a>.</p>
@@ -209,6 +210,7 @@ input[type=number]{border:1px solid #b9c9cc;border-radius:5px;width:86px;padding
     <li id="ref-2">Porsdam Mann S, Aboy M, Seah JJ, et al. AI and the future of academic peer review. <em>Patterns</em>. 2026, 101751. <a href="https://doi.org/10.1016/j.patter.2026.101751">DOI</a></li>
   </ol>
 </section>
+</template>
 <footer>RC1#1 · Interactive DFOS data and processing viewer <span>Demo settings · Comparison with manuscript figures pending</span></footer>
 </main>
 <script>const mean = a => a.reduce((s,v)=>s+v,0)/a.length;
@@ -839,10 +841,17 @@ function render(){
   showStage();
   draw();
 }
+const bondNoteTemplate = $('bond-note');
+const bondNote = bondNoteTemplate.content.firstElementChild;
 function navigate(i,scroll){
   stop();
   const t=wantedTime,wasRaw=step===0;
   step=i;$('method').open=false;
+  if (step === 3) {
+    bondNoteTemplate.after(bondNote);
+  } else {
+    bondNote.remove();
+  }
   if(wasRaw!==(step===0))setStride();
   const target=step===0&&nearest(groupTimes,t)===nearest(groupTimes,data.times[rawIndex])?rawIndex:nearest(currentTimes(),t);
   selectIndex(target);
