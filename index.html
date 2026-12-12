@@ -82,6 +82,16 @@ summary{font-weight:650;cursor:pointer;color:var(--green)}
 .paging{margin-top:5px;gap:10px}
 .primary{margin-left:auto;background:var(--green);border-color:var(--green);color:white}
 .primary:hover{background:#005750}
+.interpretation{margin:28px 0 0;padding:24px 0;border-block:1px solid var(--line)}
+.interpretation h2{margin:0 0 10px;font-size:clamp(23px,2.1vw,28px)}
+.interpretation p{color:var(--ink);max-width:83ch;line-height:1.6}
+.interpretation a{color:var(--green);text-underline-offset:3px}
+.interpretation a:hover{color:#004740}
+.interpretation h3{margin:16px 0 6px;padding:0;border:0;font-size:14px}
+.interpretation ol{margin:0;padding-left:1.9em;color:var(--faint);font-size:14px;line-height:1.55}
+.interpretation li::marker{content:"[" counter(list-item) "]  "}
+.interpretation li+li{margin-top:5px}
+.interpretation li:target{color:var(--ink);background:#e2eeeb}
 footer{padding:21px 0 32px;gap:10px;font-size:12px;flex-wrap:wrap}
 .inline{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px;font-size:13px}
 .inline select{width:auto;max-width:100%}
@@ -133,7 +143,7 @@ input[type=number]{border:1px solid #b9c9cc;border-radius:5px;width:86px;padding
 <button id="download" class="download" disabled>↓ &nbsp; Raw frame CSV</button>
 </div></header>
 <main class="wrap">
-<div class="intro"><div class="kicker">SECTION 2.1 &nbsp; / &nbsp; EXPERIMENTAL PROGRAMME</div>
+<div class="intro"><div class="kicker">INTERACTIVE DATA EXPLORER · DFOS</div>
 <h1>From steel strain to bond stress</h1>
 <p>Explore the complete tensile test of RC1#1, from the first preload to final unloading.</p></div>
 <nav aria-label="Processing steps" id="steps"></nav>
@@ -190,7 +200,16 @@ input[type=number]{border:1px solid #b9c9cc;border-radius:5px;width:86px;padding
 <div class="paging"><button id="prev">← Back</button><button class="primary" id="next"></button></div>
 </div></article>
 </div>
-<footer>RC1#1 · Interactive supplement to Section 2.1 <span>Demo settings · Pending comparison with Figs. 4(c) and 5(a)</span></footer>
+<section class="interpretation" aria-labelledby="interpretation-title">
+  <h2 id="interpretation-title">A note on scientific interpretation</h2>
+  <p>While AI can assist in identifying potential errors <a href="#ref-1">[1]</a>, assessing their significance in relation to the scientific conclusions requires independent expert judgment <a href="#ref-2">[2]</a>.</p>
+  <h3>References</h3>
+  <ol>
+    <li id="ref-1">Wilcox C. In clinical research, AI tops scientists at spotting mistakes. <em>Science</em>, ScienceAdviser, 10 November 2026.</li>
+    <li id="ref-2">Porsdam Mann S, Aboy M, Seah JJ, et al. AI and the future of academic peer review. <em>Patterns</em>. 2026, 101751. <a href="https://doi.org/10.1016/j.patter.2026.101751">DOI</a></li>
+  </ol>
+</section>
+<footer>RC1#1 · Interactive DFOS data and processing viewer <span>Demo settings · Comparison with manuscript figures pending</span></footer>
 </main>
 <script>const mean = a => a.reduce((s,v)=>s+v,0)/a.length;
 const finiteMean = a => {
@@ -793,7 +812,7 @@ function resultView(){
   const changed=Object.keys(base).some(k=>base[k]!==settings[k]);
   const compare=changed&&$('compare').checked;
   const reference=(key)=>compare?[series('Demo default',q.x,baseline[key],purple,{dash:[6,4],width:2})]:[];
-  $('extra').innerHTML='<div class="formula">τ<sub>b</sub>(x) = (E<sub>s</sub> φ / 4) · dε<sub>s</sub> / dx</div><p class="note">Equation (3) · E<sub>s</sub> = 200 GPa · φ = 20 mm. A gradient of 1,000 µε/m gives 1 MPa before final filtering.</p>';
+  $('extra').innerHTML='<div class="formula">τ<sub>b</sub>(x) = (E<sub>s</sub> φ / 4) · dε<sub>s</sub> / dx</div><p class="note">Bond stress estimation · E<sub>s</sub> = 200 GPa · φ = 20 mm. A gradient of 1,000 µε/m gives 1 MPa before final filtering.</p>';
   $('extra').innerHTML+='<p class="note">Point spacing '+fmt(q.dx*1000,3)+' mm · Derivative window span '+fmt((settings.sg-1)*q.dx*1000,1)+' mm · '+(changed?'Custom settings':'Demo settings')+'</p>';
   addPlot('Reinforcement strain (µε)',barAxis,[series('Mean',q.x,q.avg,grey,{width:1.2}),series('Used for differentiation',q.x,result.strain,teal),...reference('strain')],{linked:true,traces:(p,r)=>[[p.x,r.strain]]});
   addPlot('Spatial strain gradient (µε/m)',barAxis,[series('Savitzky–Golay derivative',q.x,result.gradient,blue),...reference('gradient')],{linked:true,precision:1,traces:(p,r)=>[[p.x,r.gradient]]});
@@ -803,7 +822,7 @@ function resultView(){
 function render(){
   result=calculate(data,q,settings);
   const title=steps[step];
-  $('eyebrow').textContent=['FIGURE 1(a)  /  SENSOR LAYOUT','TIME, LOAD AND STRAIN','MIRROR AVERAGING','EQUATION (3)  /  FORCE EQUILIBRIUM'][step];
+  $('eyebrow').textContent=['SENSOR LAYOUT','TIME, LOAD AND STRAIN','MIRROR AVERAGING','BOND STRESS ESTIMATION  /  FORCE EQUILIBRIUM'][step];
   $('heading').textContent=title[2];$('lead').textContent=title[3];
   $('controls').hidden=step<3;controls();
   $('steps').querySelectorAll('button').forEach((b,i)=>{
