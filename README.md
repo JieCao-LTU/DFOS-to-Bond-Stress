@@ -8,7 +8,8 @@ We share data from the three specimens listed below solely to let readers verify
 
 | Specimen | Manuscript title | Viewer and guide |
 | --- | --- | --- |
-| **RC1#1** | 1. Crack-governed non-uniform bond behaviour in corroded reinforced concrete using distributed fibre optic sensing<br>2. True localization of bond characteristics and load transfer in corroded reinforced concrete | [Open RC1#1](https://jiecao-ltu.github.io/DFOS-to-Bond-Stress/) · [Guide](#rc11-viewer-guide) |
+| **RC1#1** | 1. Crack-governed non-uniform bond behaviour in corroded reinforced concrete using distributed fibre optic sensing | [Reloading to 80 kN](https://jiecao-ltu.github.io/DFOS-to-Bond-Stress/) · [Guide](#reloading-to-80-kn) |
+| **RC1#1** | 2. True localization of bond characteristics and load transfer in corroded reinforced concrete | [Full test](https://jiecao-ltu.github.io/DFOS-to-Bond-Stress/full.html) · [Guide](#full-test) |
 | **BA1#1** | 1. Crack-governed non-uniform bond behaviour in corroded reinforced concrete using distributed fibre optic sensing<br>2. True localization of bond characteristics and load transfer in corroded reinforced concrete | [Open BA1#1](https://jiecao-ltu.github.io/DFOS-to-Bond-Stress/BA1-1/) · [Guide](#ba11-viewer-guide) |
 | **G83-2** | 3. Electric current pathways in corrosion-induced deterioration of reinforced concrete | [Open G83-2](https://jiecao-ltu.github.io/DFOS-to-Bond-Stress/G83-2/) · [Guide](#g83-2-viewer-guide) |
 
@@ -20,18 +21,26 @@ The derivation of local bond stress from the change in steel axial force along t
 
 ## RC1#1 viewer guide
 
-Interactive supplement to Section 2.1, *Experimental programme*. To use the viewer offline, extract the complete folder and open [index.html](index.html), keeping the **measurements** folder beside it.
+### Reloading to 80 kN
 
-### Explore the full test
+The [viewer for manuscript 1](https://jiecao-ltu.github.io/DFOS-to-Bond-Stress/) focuses on the 0–80 kN reloading stage after the 30 kN preload cycle. It covers 84.723–178.623 s on the original test clock and stops before the hold. The measured peak during reloading was 79.699 kN.
 
-Select a loading stage and click the load curve to inspect an observation. To compare profiles at the same nominal load on different branches, enter the target in kN and select **Find** on each branch. The displayed load is the nearest measurement or group mean. **Entire highlighted stage** overlays the processed groups in steps 2–4. Select a curve to inspect its values or export its CSV.
+Click the load curve or enter a target load and select **Find**. The viewer selects the nearest available frame or group. The 2,932 optical frames (2648–5579) and 73 processed groups (65–137) retain their original numbers so you can match them to the full test.
 
-1. **Fibre strain viewer** shows the 20,806 original frames at 3,343 fibre positions. Missing readings appear as gaps.
+### Full test
+
+The [viewer for manuscript 2](https://jiecao-ltu.github.io/DFOS-to-Bond-Stress/full.html) includes all 20,806 optical frames and 515 processed groups. To compare profiles at the same nominal load on different branches, select a stage under **Playback range** and use **Find** on each branch.
+
+### Using either viewer
+
+Select **Entire highlighted stage** to overlay the processed groups in steps 2–4. Select a curve to inspect its values or export its CSV. For offline use, open [index.html](index.html) for reloading or [full.html](full.html) for the full test. Keep the **measurements** folder beside both files.
+
+1. **Fibre strain viewer** shows raw strain at 3,343 fibre positions. Missing readings appear as gaps.
 2. **Time, load and strain** pairs grouped optical profiles with interpolated machine loads and shows the strain before and after outlier removal.
 3. **Mirror-averaged strain** aligns the two fibre runs, reverses the second and averages them. Interpolation can bridge gaps between retained measurements.
 4. **Strain gradient and bond stress** shows how smoothing and differentiation affect the profile. The CSV includes intermediate values and the active settings.
 
-### Time coverage and grouping
+### Time coverage and grouping for the full test
 
 | Record | Coverage relative to the first optical frame |
 | --- | --- |
