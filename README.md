@@ -13,7 +13,7 @@ We share data from the three specimens listed below solely to let readers verify
 | **BA1#1** | 1. Crack-governed non-uniform bond behaviour in corroded reinforced concrete using distributed fibre optic sensing<br>2. True localization of bond characteristics and load transfer in corroded reinforced concrete | [Open BA1#1](https://jiecao-ltu.github.io/DFOS-to-Bond-Stress/BA1-1/) · [Guide](#ba11-viewer-guide) |
 | **G83-2** | 3. Electric current pathways in corrosion-induced deterioration of reinforced concrete | [Open G83-2](https://jiecao-ltu.github.io/DFOS-to-Bond-Stress/G83-2/) · [Guide](#g83-2-viewer-guide) |
 
-**Manuscript milestones**
+**Manuscript timelines**
 
 - **Manuscript 1** — First draft completed in April 2026.
 - **Manuscript 2** — First draft completed in June 2026. Preprint submitted on 13 December 2026.
