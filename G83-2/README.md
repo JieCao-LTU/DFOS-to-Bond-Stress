@@ -12,6 +12,33 @@ For example, turn off **Filter calculated stress** to see how final smoothing ch
 
 Use **Reset to paper settings** to restore the reference. **Copy view link** saves the selected observation, step, filter settings, overlay choice and inspection position in the URL. Share links from the online viewer. A local file link works only on a computer with the same path. The profile CSV includes the active settings, reference stress and pointwise differences.
 
+## Sensitivity analysis
+
+[Open step 5 at 89.54 kN](https://jiecao-ltu.github.io/DFOS-to-Bond-Stress/G83-2/#sensitivity-analysis) · [Download the comparison tables](G83-2-sensitivity.zip)
+
+Step 5 uses the paired strain from step 3 and a fixed reference. Settings in step 4 remain independent. Choose a paper profile or a group in the full test. Select an error-plot point or a zero-position row to inspect that comparison.
+
+| Change at 89.54 kN (group 285) | Peak absolute stress (MPa) | Largest absolute pointwise difference (MPa) | RMSE (MPa) |
+| --- | ---: | ---: | ---: |
+| Paper settings | 10.275 | 0 | 0 |
+| Omit final stress smoothing | 10.572 | 0.790 | 0.3004 |
+| Raise both low-pass cutoffs to 20% of spatial Nyquist | 10.385 | 2.238 | 0.3223 |
+| Use a 15-point quadratic derivative | 10.129 | 0.612 | 0.2551 |
+
+The largest pointwise difference in these comparisons occurs near the end of the bar when both cutoffs increase. A change in the peak magnitude alone can miss this local effect. The two linked plots show stress and its pointwise difference from the reference.
+
+| Parameter family | Values tested | Reference |
+| --- | --- | --- |
+| Savitzky–Golay derivative | 5, 7, 9, 11 or 13 points and degree 2 or 3 | 7 points, degree 2 |
+| Moving average | 5, 7, 9, 11 or 13 points and edge weight 0.6, 0.7 or 0.8 | 9 points, weight 0.7 |
+| Butterworth low-pass | 5%, 7.5%, 10%, 12.5% or 15% of spatial Nyquist and order 3, 4 or 5 | 10%, order 4 |
+
+For a given group, RMSE is the root mean square of pointwise stress differences along the bar. Relative RMSE divides RMSE by the mean absolute reference stress and expresses the ratio as a percentage. A small denominator can magnify the relative difference. The plots compare groups within one loading stage.
+
+The analysis identifies exact zeros and linearly interpolates sign changes. Runs of at least 20 consecutive points within ±0.3 MPa contribute only the two endpoints. The closest pairs within 30 mm are matched first, one to one. Unmatched and additional positions appear separately. A zero in bond stress alone cannot establish zero slip.
+
+Of the 449 groups, 337 retain at least 21 readings on each side, including all 91 paper profiles. Nine of these groups lack complete load data and are omitted from load plots. The ZIP contains group metadata, 14,828 comparisons and matched positions. Each group has 44 rows, including a reference for each of the four tabs, giving 41 distinct settings. The **Sensitivity CSV** button exports the selected group and tab. **Download plotted profiles** exports the stress curves and pointwise differences.
+
 ## Follow the measurements
 
 1. **Fibre strain viewer** shows all 18,139 optical frames, each with 3,359 positions. The selected frame uses the full finite strain range. The optional stage map combines all frames in the highlighted interval and enlarges the central strain range. Missing readings remain blank.
