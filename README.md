@@ -45,6 +45,27 @@ Select **Entire highlighted stage** to overlay the processed groups in steps 2�
 2. **Time, load and strain** pairs grouped optical profiles with interpolated machine loads and shows the strain before and after outlier removal.
 3. **Mirror-averaged strain** aligns the two fibre runs, reverses the second and averages them. Interpolation can bridge gaps between retained measurements.
 4. **Strain gradient and bond stress** shows how smoothing and differentiation affect the profile. The CSV includes intermediate values and the active settings.
+5. **Sensitivity analysis** compares the same RC1#1 group across processing settings. Select a point on either error plot or a row in the zero-position chart to inspect the corresponding stress profile. [Methods and results](#rc11-sensitivity-analysis)
+
+### RC1#1 sensitivity analysis
+
+Step 5 uses the paired strain from step 3. It keeps a fixed reference so that changes made in step 4 do not affect the comparisons. Each test varies one operation at a time.
+
+| Operation | Settings tested | Reference |
+| --- | --- | --- |
+| Savitzky–Golay derivative | 5, 7, 9, 11 or 13 points with degree 2 or 3 | 7 points, degree 2 |
+| Moving average | 5, 7, 9, 11 or 13 points with edge weight 0.6, 0.7 or 0.8 | 9 points, weight 0.7 |
+| Butterworth low-pass | 5%, 7.5%, 10%, 12.5% or 15% of spatial Nyquist with order 3, 4 or 5 | 10%, order 4 |
+
+For each group, the root mean square error (RMSE) measures the difference between the test and reference stress profiles at the same bar positions. Relative RMSE divides it by the mean absolute reference stress and expresses the result as a percentage. A small reference stress can make this percentage large. These measures describe sensitivity to processing choices.
+
+Open the 79.45 kN example in the [reloading viewer](https://jiecao-ltu.github.io/DFOS-to-Bond-Stress/#sensitivity-analysis) or the [full-test viewer](https://jiecao-ltu.github.io/DFOS-to-Bond-Stress/full.html#sensitivity-analysis). In group 136, changing the derivative window from 7 to 13 points at degree 2 gives an RMSE of 0.1005 MPa and a relative RMSE of 1.94%. All six reference points have a match, with a largest shift of 1.11 mm. Across the 73 reloading groups, this combination gives the highest median relative RMSE (1.76%) among the nine alternative derivative settings.
+
+The zero-position chart tracks sign changes and the boundaries of near-zero intervals. A run of at least 20 consecutive positions within ±0.3 MPa contributes its two endpoints. Elsewhere the calculation uses exact zeros and linearly interpolated crossings. The closest pairs within 30 mm are matched first, one to one. Missing and additional points are shown separately. Use independent crack observations to identify uncracked segments before inferring zero slip.
+
+Near the stabilised cracking stage around 80 kN, use digital image correlation (DIC) to check crack locations and segment boundaries. Closely spaced zero crossings can merge as smoothing changes. Their effect on accumulated slip depends on the integral of the steel–concrete strain difference over that short interval. Step 5 tracks bond stress only.
+
+Download the [reloading results for 73 groups](RC1-1-reloading-sensitivity.zip) or [full-test results for 515 groups](RC1-1-full-sensitivity.zip). Each archive contains group metadata, all parameter comparisons and individual zero positions. The three sets of tests share a reference, giving 40 rows and 38 distinct combinations per group. Eight full-test groups lack complete load data and are omitted from the load plots. The **Sensitivity CSV** button exports only the selected group and parameter family.
 
 ### Time coverage and grouping for the full test
 
