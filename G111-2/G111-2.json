@@ -1,0 +1,97 @@
+{
+  "specimen": "G111-2",
+  "manuscript_section": "Bond stress profiles and supplementary methods",
+  "default_language": "en",
+  "alignment": {
+    "subtract_from_load_clock_s": 3632.106719666667,
+    "time_reference": "First DFOS frame",
+    "time_equation": "t_s = (HBM_T0 - first_DFOS_timestamp)_s + HBM_elapsed_s - subtract_from_load_clock_s",
+    "position_unit": "m",
+    "a_range": [
+      0.252,
+      1.197
+    ],
+    "b_range": [
+      1.325,
+      2.27
+    ],
+    "reverse_segment": "B"
+  },
+  "processing_status": "Paper settings. See README for the distinction between the figure profiles and the full test.",
+  "preprocessing": {
+    "f1": 8,
+    "f2": 5,
+    "f3": 4,
+    "length_a": 0.08,
+    "length_b": 2.3,
+    "strain_neg_limit": -200,
+    "strain_pos_limit": 3500,
+    "outlier_enabled": true,
+    "seeds": 33,
+    "mafilter": false,
+    "lpfilt": false,
+    "tare_segments": [],
+    "include_context": true,
+    "context_before": 5,
+    "context_after": 5,
+    "omit_last_positions": 2,
+    "intermediate_decimals": 6
+  },
+  "mirror": {
+    "profile_mode": 1,
+    "align_n": "min",
+    "gap_limit": null,
+    "min_coverage": 0.6,
+    "missing_policy": "nan"
+  },
+  "bond_stress": {
+    "elastic_modulus": 200000,
+    "diameter_mm": 20,
+    "ma_enabled": true,
+    "ma_window": 9,
+    "ma_edge_weight": 0.7,
+    "lpf_enabled": true,
+    "lpf_cutoff": 0.1,
+    "lpf_order": 4,
+    "lpf_min_len_factor": 3,
+    "filter_order": "ma_then_lpf",
+    "filter_target": "strain",
+    "sg_window": 7,
+    "sg_polyorder": 2,
+    "zero_enabled": false
+  },
+  "conventions": {
+    "preprocessing": "Keep every f2-th frame, group by f1 in time and f3 in space. Strain limits are in microstrain. The outlier window is seeds points.",
+    "mirror": "Resample both segments to the smaller point count, reverse B and average. Linear interpolation may bridge missing samples. Position starts at the first retained point of A.",
+    "filtering": "Apply the moving average and zero-phase Butterworth filter to strain before differentiation and again to stress after conversion. The cutoff is a fraction of the spatial Nyquist frequency. Window lengths are in samples.",
+    "conversion": "Stress in MPa before final filtering equals elastic_modulus (MPa) times diameter_mm times the strain gradient (microstrain/m) times 1e-9 / 4."
+  },
+  "history": {
+    "scope": "Complete optical recording and complete load history",
+    "main_ramp_indices": [
+      1,
+      2,
+      4,
+      5,
+      7,
+      8
+    ],
+    "grouping": "Use five seconds of context on each side of the main ramps. Where two windows overlap near 80 kN, retain the loading window and start the next interval at its end. Group remaining intervals separately and assign each group to the phase at its mean time.",
+    "load_outside_record": null,
+    "default_target_kN": 89.89
+  },
+  "verification": {
+    "sheet": "Fig4b_G111-2",
+    "profiles": 91,
+    "positions": 32615,
+    "max_abs_error_MPa": 6.4575012004297605e-12
+  },
+  "viewer_note": "All 450 groups meet the minimum of 21 retained samples per side for the available derivative windows. Interpolation can span gaps. The 91 marked groups match the paper profiles.",
+  "sensitivity": {
+    "reference": "Paper settings, including both strain and stress smoothing",
+    "groups": 450,
+    "groups_with_measured_load": 436,
+    "comparisons_per_group": 44,
+    "distinct_settings": 41
+  }
+}
