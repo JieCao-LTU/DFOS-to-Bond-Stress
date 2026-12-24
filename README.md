@@ -1,17 +1,49 @@
 # From steel strain to bond stress
 
-All three viewers trace distributed fibre optic strain measurements from the raw readings to the mean axial strain on opposite sides of the bar. **BA1#1** is the bare bar extracted from RC1#1. Its viewer ends at step 3. For the reinforced concrete ties **RC1#1** and **G83-2**, step 4 estimates local bond stress and step 5 tests how processing choices affect the stress profile and its zero positions.
+The viewers trace distributed fibre optic strain measurements from the raw readings to the mean axial strain on opposite sides of the bar. **BA1#1** is the bare bar extracted from RC1#1. Its viewer ends at step 3. For the reinforced concrete ties **RC1#1**, **G83-2**, **G111-2** and **G111-3**, step 4 estimates local bond stress and step 5 tests how processing choices affect the stress profile and its zero positions.
 
 ## Data availability
 
-We share data from the three specimens listed below solely to let readers verify the suitability of the selected data-processing parameters. We will release the complete dataset covering all specimens only after the related papers are publicly available in full.
+We share data from the five specimens listed below solely to let readers verify the suitability of the selected data-processing parameters. We will release the complete dataset covering all specimens only after the related papers are publicly available in full.
 
-| Specimen | Manuscript title | Viewer and guide |
-| --- | --- | --- |
-| **RC1#1** | 1. Crack-governed non-uniform bond behaviour in corroded reinforced concrete using distributed fibre optic sensing | [Reloading to 80 kN](https://jiecao-ltu.github.io/DFOS-to-Bond-Stress/)<br>[Guide](#reloading-to-80-kn) · [Step 5](https://jiecao-ltu.github.io/DFOS-to-Bond-Stress/#sensitivity-analysis) |
-| **RC1#1** | 2. True localization of bond characteristics and load transfer in corroded reinforced concrete | [Full test](https://jiecao-ltu.github.io/DFOS-to-Bond-Stress/full.html)<br>[Guide](#full-test) · [Step 5](https://jiecao-ltu.github.io/DFOS-to-Bond-Stress/full.html#sensitivity-analysis) |
-| **BA1#1** | 1. Crack-governed non-uniform bond behaviour in corroded reinforced concrete using distributed fibre optic sensing<br>2. True localization of bond characteristics and load transfer in corroded reinforced concrete | [Open BA1#1](https://jiecao-ltu.github.io/DFOS-to-Bond-Stress/BA1-1/)<br>[Guide](#ba11-viewer-guide) · [Groups CSV](BA1-1/BA1-1_groups.csv) |
-| **G83-2** | 3. Electric current pathways in corrosion-induced deterioration of reinforced concrete | [Open G83-2](https://jiecao-ltu.github.io/DFOS-to-Bond-Stress/G83-2/)<br>[Guide](#g83-2-viewer-guide) · [Step 5](https://jiecao-ltu.github.io/DFOS-to-Bond-Stress/G83-2/#sensitivity-analysis) |
+<table>
+  <thead>
+    <tr><th>Manuscript title</th><th>Specimen</th><th>Viewer and guide</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td rowspan="2" valign="middle">1. Crack-governed non-uniform bond behaviour in corroded reinforced concrete using distributed fibre optic sensing</td>
+      <td><strong>RC1#1</strong></td>
+      <td><a href="https://jiecao-ltu.github.io/DFOS-to-Bond-Stress/">Reloading to 80 kN</a> · <a href="#reloading-to-80-kn">Guide</a></td>
+    </tr>
+    <tr>
+      <td><strong>BA1#1</strong></td>
+      <td><a href="https://jiecao-ltu.github.io/DFOS-to-Bond-Stress/BA1-1/">Open BA1#1</a> · <a href="#ba11-viewer-guide">Guide</a></td>
+    </tr>
+    <tr>
+      <td rowspan="2" valign="middle">2. True localization of bond characteristics and load transfer in corroded reinforced concrete</td>
+      <td><strong>RC1#1</strong></td>
+      <td><a href="https://jiecao-ltu.github.io/DFOS-to-Bond-Stress/full.html">Full test</a> · <a href="#full-test">Guide</a></td>
+    </tr>
+    <tr>
+      <td><strong>BA1#1</strong></td>
+      <td><a href="https://jiecao-ltu.github.io/DFOS-to-Bond-Stress/BA1-1/">Open BA1#1</a> · <a href="#ba11-viewer-guide">Guide</a></td>
+    </tr>
+    <tr>
+      <td rowspan="3" valign="middle">3. Electric current pathways in corrosion-induced deterioration of reinforced concrete</td>
+      <td><strong>G83-2</strong></td>
+      <td><a href="https://jiecao-ltu.github.io/DFOS-to-Bond-Stress/G83-2/">Open G83-2</a> · <a href="#g83-2-viewer-guide">Guide</a></td>
+    </tr>
+    <tr>
+      <td><strong>G111-2</strong></td>
+      <td><a href="https://jiecao-ltu.github.io/DFOS-to-Bond-Stress/G111-2/">Open G111-2</a> · <a href="#g111-2-viewer-guide">Guide</a></td>
+    </tr>
+    <tr>
+      <td><strong>G111-3</strong></td>
+      <td><a href="https://jiecao-ltu.github.io/DFOS-to-Bond-Stress/G111-3/">Open G111-3</a> · <a href="#g111-3-viewer-guide">Guide</a></td>
+    </tr>
+  </tbody>
+</table>
 
 **Manuscript timelines**
 
@@ -101,7 +133,7 @@ The [bare-bar viewer](https://jiecao-ltu.github.io/DFOS-to-Bond-Stress/BA1-1/) c
 
 **Compare the two tests near 20 kN.** In step 3 of each viewer, enter 20 kN and select **Find**. BA1#1 on **Loading** selects group 36 (20.38 kN). RC1#1 on **Reloading to 80 kN** selects group 74 (20.83 kN). These are the nearest group means on the chosen branches. The tests have independent clocks and different loading histories, so record the actual loads and branches when comparing profiles.
 
-[Load history](BA1-1/BA1-1_load.csv) · [Frame times](BA1-1/BA1-1_frames.csv) · [Group membership](BA1-1/BA1-1_groups.csv) · [Processing notes](BA1-1/README.md)
+[Load history](BA1-1/BA1-1_load.csv) · [Frame times](BA1-1/BA1-1_frames.csv) · [Group membership (CSV)](BA1-1/BA1-1_groups.csv) · [Processing notes](BA1-1/README.md)
 
 ## G83-2 viewer guide
 
@@ -117,8 +149,24 @@ The [G83-2 viewer](https://jiecao-ltu.github.io/DFOS-to-Bond-Stress/G83-2/) open
 
 [Paper profiles (CSV)](G83-2/Fig4b_G83-2.csv) · [Processing settings](G83-2/G83-2.json) · [G83-2 methods and numerical checks](G83-2/README.md)
 
+## G111-2 viewer guide
+
+The [G111-2 viewer](https://jiecao-ltu.github.io/DFOS-to-Bond-Stress/G111-2/) opens in step 4 at **89.89 kN** (group 285). Choose one of the **91 paper profiles** or browse the full test. Steps 1–3 trace 18,196 optical frames through load matching and mirror averaging. The peak measured load was 119.673 kN.
+
+[Step 5 · Sensitivity analysis](https://jiecao-ltu.github.io/DFOS-to-Bond-Stress/G111-2/#sensitivity-analysis) covers all 450 groups. The load plots include the 436 groups with complete load records. Under **Profile comparisons**, raise both cutoffs to 20% of spatial Nyquist. At 89.89 kN the peak absolute stress changes from 10.543 to 10.747 MPa. The largest pointwise change is 1.121 MPa.
+
+[Paper profiles (CSV)](G111-2/Fig4b_G111-2.csv) · [Processing settings](G111-2/G111-2.json) · [19,800 comparisons (ZIP)](https://jiecao-ltu.github.io/DFOS-to-Bond-Stress/G111-2/G111-2-sensitivity.zip) · [Methods and numerical checks](G111-2/README.md)
+
+## G111-3 viewer guide
+
+The [G111-3 viewer](https://jiecao-ltu.github.io/DFOS-to-Bond-Stress/G111-3/) opens in step 4 at **89.86 kN** (group 303). Choose one of the **89 paper profiles** or browse the full test. Steps 1–3 trace 18,672 optical frames through load matching and mirror averaging. The peak measured load was 120.615 kN.
+
+[Step 5 · Sensitivity analysis](https://jiecao-ltu.github.io/DFOS-to-Bond-Stress/G111-3/#sensitivity-analysis) covers all 462 groups. The load plots include the 444 groups with complete load records. Under **Profile comparisons**, raise both cutoffs to 20% of spatial Nyquist. At 89.86 kN the peak absolute stress changes from 10.699 to 11.461 MPa. The largest pointwise change is 2.325 MPa.
+
+[Paper profiles (CSV)](G111-3/Fig4b_G111-3.csv) · [Processing settings](G111-3/G111-3.json) · [20,328 comparisons (ZIP)](https://jiecao-ltu.github.io/DFOS-to-Bond-Stress/G111-3/G111-3-sensitivity.zip) · [Methods and numerical checks](G111-3/README.md)
+
 ## Interpreting parameter sensitivity
 
-In both reinforced concrete viewers, step 5 starts from the paired strain in step 3. Changes in step 4 leave the sensitivity reference unchanged. Select a point on an error plot or a row in the zero-position chart to inspect a particular group and setting. Each results archive includes group metadata, comparison tables and zero positions. Compare both the height and the position of each bond stress peak. A change in peak height affects a claim about its magnitude. A claim about where load transfer is concentrated depends on whether the same region stands out across settings.
+In each reinforced concrete viewer, step 5 starts from the paired strain in step 3. Changes in step 4 leave the sensitivity reference unchanged. Select a point on an error plot or a row in the zero-position chart to inspect a particular group and setting. Each results archive includes group metadata, comparison tables and zero positions. Compare both the height and the position of each bond stress peak. A change in peak height affects a claim about its magnitude. A claim about where load transfer is concentrated depends on whether the same region stands out across settings.
 
 The distinction between finding a discrepancy and judging its effect on a conclusion also arises in discussions of research assessment. See [Wilcox’s report on error detection in clinical research](https://www.science.org/content/article/scienceadviser-clinical-research-ai-tops-scientists-spotting-mistakes) (*ScienceAdviser*, 10 November 2026) and [Porsdam Mann et al. on the role of expert judgement in AI-assisted peer review](https://doi.org/10.1016/j.patter.2026.101751) (*Patterns*, 2026, 101751).
