@@ -48,7 +48,7 @@ We share data from the five specimens listed below solely to let readers verify 
 **Manuscript timelines**
 
 - **Manuscript 1** — First draft completed in March 2026.
-- **Manuscript 2** — First draft completed in June 2026. Preprint submitted on 13 December 2026.
+- **Manuscript 2** — First draft completed in June 2026. [Preprint](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7822618) submitted on 13 December 2026.
 - **Manuscript 3** — First draft completed in January 2027.
 
 ## Method sources
