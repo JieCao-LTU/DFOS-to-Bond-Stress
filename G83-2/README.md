@@ -14,8 +14,6 @@ Use **Reset to paper settings** to restore the reference. **Copy view link** sav
 
 ## Sensitivity analysis
 
-[Download the comparison tables](G83-2-sensitivity.zip)
-
 Step 5 uses the paired strain from step 3 and a fixed reference. Settings in step 4 remain independent. Choose a paper profile or a group in the full test. Select an error-plot point or a zero-position row to inspect that comparison.
 
 | Change at 89.54 kN (group 285) | Peak absolute stress (MPa) | Largest absolute pointwise difference (MPa) | RMSE (MPa) |
@@ -37,7 +35,7 @@ For a given group, RMSE is the root mean square of pointwise stress differences 
 
 The analysis identifies exact zeros and linearly interpolates sign changes. Runs of at least 20 consecutive points within ±0.3 MPa contribute only the two endpoints. The closest pairs within 30 mm are matched first, one to one. Unmatched and additional positions appear separately. A zero in bond stress alone cannot establish zero slip.
 
-Of the 449 groups, 337 retain at least 21 readings on each side, including all 91 paper profiles. Nine of these groups lack complete load data and are omitted from load plots. The ZIP contains group metadata, 14,828 comparisons and matched positions. Each group has 44 rows, including a reference for each of the four tabs, giving 41 distinct settings. The **Sensitivity CSV** button exports the selected group and tab. **Download plotted profiles** exports the stress curves and pointwise differences.
+Of the 449 groups, 337 retain at least 21 readings on each side, including all 91 paper profiles. Nine of these groups lack complete load data and are omitted from load plots. The ZIP file available in step 5 of the viewer contains group metadata, 14,828 comparisons and matched positions. Each group has 44 rows, including a reference for each of the four tabs, giving 41 distinct settings. The **Sensitivity CSV** button exports the selected group and tab. **Download plotted profiles** exports the stress curves and pointwise differences.
 
 ## Follow the measurements
 
