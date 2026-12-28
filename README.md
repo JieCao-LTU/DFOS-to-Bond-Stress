@@ -1,6 +1,6 @@
 # From steel strain to bond stress
 
-The viewers trace distributed fibre optic measurements from raw readings to the mean axial strain on opposite sides of the bar. **BA1#1** is the bare bar extracted from RC1#1. For **RC1#1**, **G83-2**, **G111-2** and **G111-3**, step 4 estimates local bond stress. Open Sensitivity analysis (step 5) in the specimen viewer to see how processing choices affect the stress profile.
+The viewers show distributed fibre optic strain measurements and the corresponding estimates of local bond stress for four reinforced concrete ties (**RC1#1**, **G83-2**, **G111-2** and **G111-3**). A separate viewer shows the strain measured in **BA1#1**, the bare bar extracted from **RC1#1**.
 
 ## Data availability
 
