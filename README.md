@@ -65,13 +65,13 @@ The [viewer for manuscript 1](https://jiecao-ltu.github.io/DFOS-to-Bond-Stress/)
 
 Click the load curve or enter a target load and select **Find**. The viewer selects the nearest available frame or group. The 2,932 optical frames (2648–5579) and 73 processed groups (65–137) retain their original numbers so you can match them to the full test.
 
-[Step 5 at 79.45 kN](https://jiecao-ltu.github.io/DFOS-to-Bond-Stress/#sensitivity-analysis) · [Download results for 73 groups (ZIP)](https://jiecao-ltu.github.io/DFOS-to-Bond-Stress/RC1-1-reloading-sensitivity.zip)
+[Download results for 73 groups (ZIP)](https://jiecao-ltu.github.io/DFOS-to-Bond-Stress/RC1-1-reloading-sensitivity.zip)
 
 ### Full test
 
 The [viewer for manuscript 2](https://jiecao-ltu.github.io/DFOS-to-Bond-Stress/full.html) includes all 20,806 optical frames and 515 processed groups. To compare profiles at the same nominal load on different branches, select a stage under **Playback range** and use **Find** on each branch.
 
-[Step 5 at 79.45 kN](https://jiecao-ltu.github.io/DFOS-to-Bond-Stress/full.html#sensitivity-analysis) · [Download results for 515 groups (ZIP)](https://jiecao-ltu.github.io/DFOS-to-Bond-Stress/RC1-1-full-sensitivity.zip)
+[Download results for 515 groups (ZIP)](https://jiecao-ltu.github.io/DFOS-to-Bond-Stress/RC1-1-full-sensitivity.zip)
 
 ### Using either viewer
 
@@ -141,7 +141,7 @@ The [G83-2 viewer](https://jiecao-ltu.github.io/DFOS-to-Bond-Stress/G83-2/) open
 
 - **Steps 1–3** trace the selected profile back to its raw fibre readings, synchronised load and mirror-averaged strain. The test contains 18,139 optical frames and 449 groups. Of these groups, 337 retain at least 21 readings on each side for stress calculation, including all 91 paper profiles. Check the largest gap between retained readings before interpreting a local peak.
 - **Step 4** lets you change individual filters and derivative settings. Compare the result with the dashed curve calculated using the paper settings. **Reset to paper settings** restores the reference.
-- **[Step 5 · Sensitivity analysis](https://jiecao-ltu.github.io/DFOS-to-Bond-Stress/G83-2/#sensitivity-analysis)** uses a fixed reference from the paper. The **Profile comparisons** tab tests three changes separately. It removes final stress smoothing, raises both low-pass cutoffs to 20% of spatial Nyquist, or uses a 15-point quadratic derivative. The other three tabs use the [same parameter ranges as RC1#1](#rc11-sensitivity-analysis).
+- **Step 5 · Sensitivity analysis** uses a fixed reference from the paper. The **Profile comparisons** tab tests three changes separately. It removes final stress smoothing, raises both low-pass cutoffs to 20% of spatial Nyquist, or uses a 15-point quadratic derivative. The other three tabs use the [same parameter ranges as RC1#1](#rc11-sensitivity-analysis).
 
 **Example at 89.54 kN.** In **Profile comparisons**, select **Cutoff at 20% of Nyquist**. The peak absolute stress changes from 10.275 to 10.385 MPa, yet the largest pointwise difference is 2.238 MPa. Inspect the stress and difference plots together to locate that change along the bar.
 
@@ -153,7 +153,7 @@ The [G83-2 viewer](https://jiecao-ltu.github.io/DFOS-to-Bond-Stress/G83-2/) open
 
 The [G111-2 viewer](https://jiecao-ltu.github.io/DFOS-to-Bond-Stress/G111-2/) opens in step 4 at **89.89 kN** (group 285). Choose one of the **91 paper profiles** or browse the full test. Steps 1–3 trace 18,196 optical frames through load matching and mirror averaging. The peak measured load was 119.673 kN.
 
-[Step 5 · Sensitivity analysis](https://jiecao-ltu.github.io/DFOS-to-Bond-Stress/G111-2/#sensitivity-analysis) covers all 450 groups. The load plots include the 436 groups with complete load records. Under **Profile comparisons**, raise both cutoffs to 20% of spatial Nyquist. At 89.89 kN the peak absolute stress changes from 10.543 to 10.747 MPa. The largest pointwise change is 1.121 MPa.
+**Step 5 · Sensitivity analysis** covers all 450 groups. The load plots include the 436 groups with complete load records. Under **Profile comparisons**, raise both cutoffs to 20% of spatial Nyquist. At 89.89 kN the peak absolute stress changes from 10.543 to 10.747 MPa. The largest pointwise change is 1.121 MPa.
 
 [Paper profiles (CSV)](G111-2/Fig4b_G111-2.csv) · [Processing settings](G111-2/G111-2.json) · [19,800 comparisons (ZIP)](https://jiecao-ltu.github.io/DFOS-to-Bond-Stress/G111-2/G111-2-sensitivity.zip) · [Methods and numerical checks](G111-2/README.md)
 
@@ -161,7 +161,7 @@ The [G111-2 viewer](https://jiecao-ltu.github.io/DFOS-to-Bond-Stress/G111-2/) op
 
 The [G111-3 viewer](https://jiecao-ltu.github.io/DFOS-to-Bond-Stress/G111-3/) opens in step 4 at **89.86 kN** (group 303). Choose one of the **89 paper profiles** or browse the full test. Steps 1–3 trace 18,672 optical frames through load matching and mirror averaging. The peak measured load was 120.615 kN.
 
-[Step 5 · Sensitivity analysis](https://jiecao-ltu.github.io/DFOS-to-Bond-Stress/G111-3/#sensitivity-analysis) covers all 462 groups. The load plots include the 444 groups with complete load records. Under **Profile comparisons**, raise both cutoffs to 20% of spatial Nyquist. At 89.86 kN the peak absolute stress changes from 10.699 to 11.461 MPa. The largest pointwise change is 2.325 MPa.
+**Step 5 · Sensitivity analysis** covers all 462 groups. The load plots include the 444 groups with complete load records. Under **Profile comparisons**, raise both cutoffs to 20% of spatial Nyquist. At 89.86 kN the peak absolute stress changes from 10.699 to 11.461 MPa. The largest pointwise change is 2.325 MPa.
 
 [Paper profiles (CSV)](G111-3/Fig4b_G111-3.csv) · [Processing settings](G111-3/G111-3.json) · [20,328 comparisons (ZIP)](https://jiecao-ltu.github.io/DFOS-to-Bond-Stress/G111-3/G111-3-sensitivity.zip) · [Methods and numerical checks](G111-3/README.md)
 
