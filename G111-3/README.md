@@ -14,7 +14,7 @@ Use **Reset to paper settings** to restore the reference. **Copy view link** sav
 
 ## Sensitivity analysis
 
-[Open step 5 at 89.86 kN](https://jiecao-ltu.github.io/DFOS-to-Bond-Stress/G111-3/#sensitivity-analysis) · [Download the comparison tables](G111-3-sensitivity.zip)
+[Download the comparison tables](G111-3-sensitivity.zip)
 
 Step 5 uses the paired strain from step 3 and a fixed reference. Settings in step 4 remain independent. Choose a paper profile or a group in the full test. Select an error-plot point or a zero-position row to inspect that comparison.
 
