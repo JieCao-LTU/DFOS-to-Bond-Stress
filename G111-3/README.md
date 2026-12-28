@@ -14,8 +14,6 @@ Use **Reset to paper settings** to restore the reference. **Copy view link** sav
 
 ## Sensitivity analysis
 
-[Download the comparison tables](G111-3-sensitivity.zip)
-
 Step 5 uses the paired strain from step 3 and a fixed reference. Settings in step 4 remain independent. Choose a paper profile or a group in the full test. Select an error-plot point or a zero-position row to inspect that comparison.
 
 | Change at 89.86 kN (group 303) | Peak absolute stress (MPa) | Largest absolute pointwise difference (MPa) | RMSE (MPa) |
@@ -37,7 +35,7 @@ For a given group, RMSE is the root mean square of pointwise stress differences 
 
 The analysis identifies exact zeros and linearly interpolates sign changes. Runs of at least 20 consecutive points within ±0.3 MPa contribute only the two endpoints. The closest pairs within 30 mm are matched first, one to one. Unmatched and additional positions appear separately. A zero in bond stress alone cannot establish zero slip.
 
-All 462 groups have at least 21 retained readings per side, including the 89 paper profiles. The load plots show 444 groups. The other 18 lack complete load data. The ZIP contains group metadata, 20,328 comparisons and matched positions. Each group has 44 rows, including a reference for each of the four tabs, giving 41 distinct settings. The **Sensitivity CSV** button exports the selected group and tab. **Download plotted profiles** exports the stress curves and pointwise differences.
+All 462 groups have at least 21 retained readings per side, including the 89 paper profiles. The load plots show 444 groups. The other 18 lack complete load data. The ZIP file available in step 5 of the viewer contains group metadata, 20,328 comparisons and matched positions. Each group has 44 rows, including a reference for each of the four tabs, giving 41 distinct settings. The **Sensitivity CSV** button exports the selected group and tab. **Download plotted profiles** exports the stress curves and pointwise differences.
 
 ## Follow the measurements
 
