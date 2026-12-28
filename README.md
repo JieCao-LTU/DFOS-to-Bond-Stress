@@ -1,6 +1,8 @@
 # From steel strain to bond stress
 
-The viewers trace distributed fibre optic strain measurements from the raw readings to the mean axial strain on opposite sides of the bar. **BA1#1** is the bare bar extracted from RC1#1. Its viewer ends at step 3. For the reinforced concrete ties **RC1#1**, **G83-2**, **G111-2** and **G111-3**, step 4 estimates local bond stress and step 5 tests how processing choices affect the stress profile and its zero positions.
+The viewers trace distributed fibre optic measurements from raw readings to the mean axial strain on opposite sides of the bar. **BA1#1** is the bare bar extracted from RC1#1. Its viewer ends at step 3.
+
+For **RC1#1**, **G83-2**, **G111-2** and **G111-3**, step 4 estimates local bond stress. Open **Sensitivity analysis** (step 5) in the specimen viewer to see how processing choices affect the stress profile. Expand **Calculation details** for the method.
 
 ## Data availability
 
@@ -77,27 +79,7 @@ Both RC1#1 viewers use the same test record. Group 136 identifies the same obser
 2. **Time, load and strain** pairs grouped optical profiles with interpolated machine loads and shows the strain before and after outlier removal.
 3. **Mirror-averaged strain** aligns the two fibre runs, reverses the second and averages them. Interpolation can bridge gaps between retained measurements.
 4. **Strain gradient and bond stress** shows how smoothing and differentiation affect the profile. The CSV includes intermediate values and the active settings.
-5. **Sensitivity analysis** compares the same RC1#1 group across processing settings. Select a point on either error plot or a row in the zero-position chart to inspect the corresponding stress profile. [Methods and results](#rc11-sensitivity-analysis)
-
-### RC1#1 sensitivity analysis
-
-Step 5 uses the paired strain from step 3. It keeps a fixed reference so that changes made in step 4 do not affect the comparisons. Each test varies one operation at a time.
-
-| Operation | Settings tested | Reference |
-| --- | --- | --- |
-| Savitzky–Golay derivative | 5, 7, 9, 11 or 13 points with degree 2 or 3 | 7 points, degree 2 |
-| Moving average | 5, 7, 9, 11 or 13 points with edge weight 0.6, 0.7 or 0.8 | 9 points, weight 0.7 |
-| Butterworth low-pass | 5%, 7.5%, 10%, 12.5% or 15% of spatial Nyquist with order 3, 4 or 5 | 10%, order 4 |
-
-For each group, the root mean square error (RMSE) measures the difference between the test and reference stress profiles at the same bar positions. Relative RMSE divides it by the mean absolute reference stress and expresses the result as a percentage. A small reference stress can make this percentage large. These measures describe sensitivity to processing choices.
-
-Select **Inspect reloading at 79.45 kN** in step 5. In group 136, changing the derivative window from 7 to 13 points at degree 2 gives an RMSE of 0.1005 MPa and a relative RMSE of 1.94%. All six reference points have a match, with a largest shift of 1.11 mm. Across the 73 reloading groups, this combination gives the highest median relative RMSE (1.76%) among the nine alternative derivative settings.
-
-The zero-position chart tracks sign changes and the boundaries of near-zero intervals. A run of at least 20 consecutive positions within ±0.3 MPa contributes its two endpoints. Elsewhere the calculation uses exact zeros and linearly interpolated crossings. The closest pairs within 30 mm are matched first, one to one. Missing and additional points are shown separately. Use independent crack observations to identify uncracked segments before inferring zero slip.
-
-Near the stabilised cracking stage around 80 kN, use digital image correlation (DIC) to check crack locations and segment boundaries. Closely spaced zero crossings can merge as smoothing changes. Their effect on accumulated slip depends on the integral of the steel–concrete strain difference over that short interval. Step 5 tracks bond stress only.
-
-Use **Sensitivity CSV** for the selected group and parameter family. The reloading ZIP contains 2,920 comparison rows and the full-test ZIP contains 20,600. Each group has 40 rows covering 38 distinct combinations because the three parameter families share a reference. All 73 reloading groups have measured loads. The full-test load plots include 507 groups. The other eight lack complete load records and remain in the archive.
+5. **Sensitivity analysis** compares bond stress profiles for the same group under different processing settings.
 
 ### Time coverage and grouping for the full test
 
@@ -137,11 +119,7 @@ The [G83-2 viewer](https://jiecao-ltu.github.io/DFOS-to-Bond-Stress/G83-2/) open
 
 - **Steps 1–3** trace the selected profile back to its raw fibre readings, synchronised load and mirror-averaged strain. The test contains 18,139 optical frames and 449 groups. Of these groups, 337 retain at least 21 readings on each side for stress calculation, including all 91 paper profiles. Check the largest gap between retained readings before interpreting a local peak.
 - **Step 4** lets you change individual filters and derivative settings. Compare the result with the dashed curve calculated using the paper settings. **Reset to paper settings** restores the reference.
-- **Step 5 · Sensitivity analysis** uses a fixed reference from the paper. The **Profile comparisons** tab tests three changes separately. It removes final stress smoothing, raises both low-pass cutoffs to 20% of spatial Nyquist, or uses a 15-point quadratic derivative. The other three tabs use the [same parameter ranges as RC1#1](#rc11-sensitivity-analysis).
-
-**Example at 89.54 kN.** In **Profile comparisons**, select **Cutoff at 20% of Nyquist**. The peak absolute stress changes from 10.275 to 10.385 MPa, yet the largest pointwise difference is 2.238 MPa. Inspect the stress and difference plots together to locate that change along the bar.
-
-**Sensitivity CSV** exports the selected group and tab. **Download plotted profiles** exports the displayed stress curves and pointwise differences. The G83-2 results include 14,828 comparisons across 337 groups. Each group has 44 rows covering 41 distinct settings. Nine groups lack complete loads, leaving 328 groups for the load plots.
+- **Step 5 · Sensitivity analysis** compares the selected profile with the reference calculated using the paper settings.
 
 [Paper profiles (CSV)](G83-2/Fig4b_G83-2.csv) · [Processing settings](G83-2/G83-2.json) · [G83-2 methods and numerical checks](G83-2/README.md)
 
@@ -149,20 +127,16 @@ The [G83-2 viewer](https://jiecao-ltu.github.io/DFOS-to-Bond-Stress/G83-2/) open
 
 The [G111-2 viewer](https://jiecao-ltu.github.io/DFOS-to-Bond-Stress/G111-2/) opens in step 4 at **89.89 kN** (group 285). Choose one of the **91 paper profiles** or browse the full test. Steps 1–3 trace 18,196 optical frames through load matching and mirror averaging. The peak measured load was 119.673 kN.
 
-**Step 5 · Sensitivity analysis** includes 19,800 comparisons across all 450 groups. The load plots include the 436 groups with complete load records. Under **Profile comparisons**, raise both cutoffs to 20% of spatial Nyquist. At 89.89 kN the peak absolute stress changes from 10.543 to 10.747 MPa. The largest pointwise change is 1.121 MPa.
-
 [Paper profiles (CSV)](G111-2/Fig4b_G111-2.csv) · [Processing settings](G111-2/G111-2.json) · [Methods and numerical checks](G111-2/README.md)
 
 ## G111-3 viewer guide
 
 The [G111-3 viewer](https://jiecao-ltu.github.io/DFOS-to-Bond-Stress/G111-3/) opens in step 4 at **89.86 kN** (group 303). Choose one of the **89 paper profiles** or browse the full test. Steps 1–3 trace 18,672 optical frames through load matching and mirror averaging. The peak measured load was 120.615 kN.
 
-**Step 5 · Sensitivity analysis** includes 20,328 comparisons across all 462 groups. The load plots include the 444 groups with complete load records. Under **Profile comparisons**, raise both cutoffs to 20% of spatial Nyquist. At 89.86 kN the peak absolute stress changes from 10.699 to 11.461 MPa. The largest pointwise change is 2.325 MPa.
-
 [Paper profiles (CSV)](G111-3/Fig4b_G111-3.csv) · [Processing settings](G111-3/G111-3.json) · [Methods and numerical checks](G111-3/README.md)
 
 ## Interpreting parameter sensitivity
 
-In each reinforced concrete viewer, step 5 starts from the paired strain in step 3. Changes in step 4 leave the sensitivity reference unchanged. Select a point on an error plot or a row in the zero-position chart to inspect a particular group and setting. Download the ZIP file in step 5 of the corresponding viewer for group metadata, comparison tables and zero positions. Compare both the height and the position of each bond stress peak. A change in peak height affects a claim about its magnitude. A claim about where load transfer is concentrated depends on whether the same region stands out across settings.
+When processing settings change, check whether shifts in peak stress or its location affect the conclusion you draw from the profile.
 
 The distinction between finding a discrepancy and judging its effect on a conclusion also arises in discussions of research assessment. See [Wilcox’s report on error detection in clinical research](https://www.science.org/content/article/scienceadviser-clinical-research-ai-tops-scientists-spotting-mistakes) (*ScienceAdviser*, 10 November 2026) and [Porsdam Mann et al. on the role of expert judgement in AI-assisted peer review](https://doi.org/10.1016/j.patter.2026.101751) (*Patterns*, 2026, 101751).
