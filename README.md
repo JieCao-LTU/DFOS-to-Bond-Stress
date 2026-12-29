@@ -14,7 +14,7 @@ We share data from the five specimens listed below solely to let readers verify 
     <tr>
       <td rowspan="2" valign="middle">1. Crack-governed non-uniform bond behaviour in corroded reinforced concrete using distributed fibre optic sensing</td>
       <td><strong>RC1#1</strong></td>
-      <td><a href="https://jiecao-ltu.github.io/DFOS-to-Bond-Stress/">Reloading to 80 kN</a> · <a href="#Crcking-stage-0-80-kn">Guide</a></td>
+      <td><a href="https://jiecao-ltu.github.io/DFOS-to-Bond-Stress/">Cracking stage (0-80 kN)</a> · <a href="#cracking-stage-0-80-kn">Guide</a></td>
     </tr>
     <tr>
       <td><strong>BA1#1</strong></td>
@@ -59,7 +59,7 @@ The derivation of local bond stress from the change in steel axial force along t
 
 ## RC1#1 viewer guide
 
-### Reloading to 80 kN
+### Cracking stage (0-80 kN)
 
 The [viewer for manuscript 1](https://jiecao-ltu.github.io/DFOS-to-Bond-Stress/) focuses on the 0–80 kN reloading stage after the 30 kN preload cycle. It covers 84.723–178.623 s on the original test clock and stops before the hold. The measured peak during reloading was 79.699 kN.
 
