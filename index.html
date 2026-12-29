@@ -101,16 +101,34 @@ summary{font-weight:650;cursor:pointer;color:var(--green)}
 .paging{margin-top:5px;gap:10px}
 .primary{margin-left:auto;background:var(--green);border-color:var(--green);color:white}
 .primary:hover{background:#005750}
-.interpretation{margin:28px 0 0;padding:24px 0;border-block:1px solid var(--line)}
-.interpretation h2{margin:0 0 10px;font-size:clamp(11.5px,1.05vw,14px)}
-.interpretation p{font-size:50%;color:var(--ink);max-width:83ch;line-height:1.6}
-.interpretation a{color:var(--green);text-underline-offset:3px}
+.interpretation{
+  display:grid;
+  grid-template-columns:minmax(0,min(37vw,350px)) 1px minmax(0,420px);
+  grid-template-areas:"title rule refs" "note rule list";
+  justify-content:center;
+  align-items:baseline;
+  gap:4px clamp(18px,2.4vw,36px);
+  margin-top:14px;
+  padding:13px 0;
+  border-block:1px solid var(--line);
+}
+.interpretation::before{content:"";grid-area:rule;align-self:stretch;background:var(--line)}
+.interpretation h2{grid-area:title;margin:0;font-size:clamp(11.5px,1.05vw,14px);letter-spacing:-.02em}
+.interpretation p{grid-area:note;font-size:50%;color:var(--ink);line-height:1.55}
+.interpretation p,.interpretation li{text-wrap:balance}
+.interpretation a{color:var(--green);text-underline-offset:2px}
 .interpretation a:hover{color:#004740}
-.interpretation h3{margin:16px 0 6px;padding:0;border:0;font-size:7px}
-.interpretation ol{margin:0;padding-left:1.9em;color:var(--faint);font-size:7px;line-height:1.55}
-.interpretation li::marker{content:"[" counter(list-item) "]  "}
-.interpretation li+li{margin-top:5px}
+.interpretation h3{grid-area:refs;margin:0;padding:0;border:0;font-size:7px}
+.interpretation ol{grid-area:list;margin:0;padding-left:1.95em;color:var(--faint);font-size:7px;line-height:1.5}
+.interpretation li::marker{content:"[" counter(list-item) "]  ";color:var(--green)}
+.interpretation li+li{margin-top:3px}
 .interpretation li:target{color:var(--ink);background:#e2eeeb}
+.interpretation+footer{padding-top:12px}
+@media(max-width:740px){
+  .interpretation{grid-template-columns:minmax(0,420px);grid-template-areas:"title" "note" "refs" "list";margin-top:12px;padding:11px 0}
+  .interpretation::before{display:none}
+  .interpretation h3{margin-top:4px}
+}
 footer{padding:21px 0 32px;gap:10px;font-size:12px;flex-wrap:wrap}
 .inline{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px;font-size:13px}
 .inline select{width:auto;max-width:100%}
